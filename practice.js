@@ -7,12 +7,25 @@ const interviews=[
  ['How do you check whether a model generalizes?', ['split|validation','test','overfit|leakage','precision|recall|accuracy']],
  ['Tell me about a disagreement on your team.', ['disagree|conflict','listen|heard|asked','decided|agreed','learned|result']]
 ]
+interviews.push(
+ ['How would you prevent duplicate orders when a client retries a request?', ['idempot','key|token','database|unique','response|result']],
+ ['A dataset contains missing values. How would you handle them?', ['pattern|cause','remove|drop|imput','median|mean|mode','bias|validate|compare']],
+ ['Explain a production bug you fixed.', ['reproduc|log','root|cause','fix|patch','regression|test']],
+ ['How would you speed up a React page?', ['profile|measure','render','memo|cache','lazy|split']],
+ ['Why did you choose your final-year project?', ['problem|need','student|user','built|designed','impact|result']]
+)
 const quiz=[
  ['A price rises 20% then falls 20%. What percentage of the original remains?',96,'Multiply 1.2 by 0.8.'],
  ['A train covers 180 km in 2.5 hours. Speed in km/h?',72,'Divide distance by time.'],
  ['How many comparisons at worst in binary search on 15 sorted values?',4,'The search interval shrinks from 15 to 7, 3, 1 and then 0.'],
  ['A bag has 3 red and 9 blue balls. Chance of red as a percentage?',25,'Divide 3 by 12 and multiply by 100.']
 ]
+quiz.push(
+ ['Two people complete a job in 6 and 12 days respectively. Days needed together?',4,'Their combined rate is 1/6 + 1/12 = 1/4 job per day.'],
+ ['Find the next term in 3, 8, 15, 24, 35.',48,'Differences increase by two. Add 13.'],
+ ['What is the median of 4, 18, 7, 9 and 12?',9,'Sort the values and take the middle one.'],
+ ['How many arrangements are possible for four distinct books?',24,'Multiply 4 × 3 × 2 × 1.']
+)
 catalog.Interview=interviews.map(q=>q[0])
 catalog.Aptitude=quiz.map(q=>q[0])
 catalog.Coding=['Find duplicate values in an array. Explain time and space costs.','Check whether brackets are balanced. Handle malformed input.']

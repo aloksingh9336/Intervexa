@@ -37,3 +37,55 @@ aside:not(:empty){position:fixed;bottom:22px;left:5%;background:#932540;color:wh
 output{white-space:pre-wrap}
 @media(max-width:850px){.hero{display:block;padding:0}.preview{width:100%;margin-top:32px}nav{order:3;width:100%;margin:0}header{justify-content:space-between}main{margin:24px auto}button{margin-bottom:4px}}
 i:nth-child(3n){height:55px}i:nth-child(4n){height:14px}i:nth-child(5n){height:78px}i:nth-child(7n){height:42px}
+
+body{background:radial-gradient(ellipse at 85% 24%,#edeaff,transparent 49%),#f9faff}
+body.dark{background:#10142a}
+main{width:min(1160px,90%);margin:36px auto 64px;overflow-wrap:anywhere}
+header{padding:12px max(5%, (100% - 1160px)/2)}
+header button{background:transparent}
+nav button.active{background:#6554ed17;box-shadow:none}
+#theme{font-size:21px}
+.intro,.overview,.tiles{display:grid;gap:24px}
+.intro{grid-template-columns:1.09fr 1fr;align-items:center;padding:24px 0 68px}
+.intro h1{font-size:clamp(42px,5vw,74px);letter-spacing:-.062em;line-height:1.055}
+.intro p{max-width:46ch;font-size:18px;margin:24px 0 30px}
+.pill{border:1px solid #8271ee42;background:#8062fc0d;padding:8px 14px;border-radius:30px;letter-spacing:1.3px}
+.art{position:relative;filter:drop-shadow(0 22px 24px #26176220)}
+.scene{width:100%;display:block}
+.floating,.actions,.focus,.bars{display:flex;align-items:center;gap:12px}
+.actions{flex-wrap:wrap}
+.actions select{display:inline-block;width:auto;margin:0 8px}
+.floating{position:absolute;bottom:9%;left:-4%;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 12px 32px #11094540;color:var(--muted);font-size:13px}
+.floating b{font-size:16px;color:var(--ink)}
+.floating button{background:#584aea;color:white;border:0;border-radius:50%;width:40px;height:40px;padding:0}
+.tiles{grid-template-columns:repeat(4,1fr);margin-bottom:36px;gap:16px}
+.tile{text-align:left;padding:24px;border-radius:20px;font-weight:500;font-size:14px;box-shadow:0 6px 18px #25165e06}
+.tile b{display:block;font-size:21px;letter-spacing:-.04em;margin:16px 0 5px}
+.tile span:last-of-type{display:block;color:var(--muted);min-height:50px}
+.arrow{float:right;font-size:20px;color:var(--muted)}
+.icon{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#5346df;background:#eae8ff}
+.Resume{color:#107866;background:#d5f8ed}
+.Coding{color:#2064c1;background:#deefff}
+.Aptitude{color:#b45419;background:#ffedd7}
+small+h2{margin:8px 0 24px;font-size:34px}
+.overview{grid-template-columns:1.8fr 1fr}
+.focus{justify-content:space-between;background:radial-gradient(circle at 90% 0%,#866aff,transparent 65%),#392797;color:white}
+.focus p,.focus small{color:#e9e5ff}
+.focus button{color:#4939bd;background:white}
+.ring{position:relative;width:155px;aspect-ratio:1;display:grid;align-content:center;justify-items:center;font-size:13px;flex-shrink:0}
+.ring b{font-size:32px}
+.ring svg{position:absolute;width:100%}
+.bars{justify-content:space-between;font-size:13px;gap:4px}
+.bars div{text-align:center}
+.bars svg{display:block;margin:5px auto}
+#filter{width:auto;display:inline;margin-left:12px}
+textarea{resize:vertical}
+output:not(:empty){border-left:5px solid var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .plane{animation:float 5s ease-in-out infinite}
+ @keyframes float{50%{transform:translate(9px,-10px)}}
+ button{transition:transform .2s,box-shadow .2s}
+ .tile:hover,.primary:hover{transform:translateY(-4px);box-shadow:0 15px 26px #4b3ac81a}
+}
+@media(max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}.overview{grid-template-columns:1fr}.intro{grid-template-columns:1fr}.art{max-width:520px;margin:10px auto;width:96%}.intro h1{font-size:clamp(37px,9vw,65px)}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.focus{flex-direction:column-reverse;align-items:start}.ring{width:130px}.floating{padding:9px;gap:8px}.pill{font-size:10px}.intro{padding:0 0 40px}.intro p{font-size:16px}main{margin-top:20px}header{gap:2px}nav{flex-wrap:nowrap;overflow-x:auto}.tile span:last-of-type{min-height:0}.narrow,form,article{padding:18px}}
