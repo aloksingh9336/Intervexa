@@ -1,3 +1,4 @@
+import {interviewTurn} from './interviewer.js'
 import {createServer} from 'node:http'
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
@@ -15,7 +16,7 @@ db.exec(`
 const sql=s=>db.prepare(s)
 const nonce=()=>randomBytes(32).toString('hex')
 const check=(ok,message='Invalid input',status=400)=>{if(!ok)throw Object.assign(new Error(message),{status})}
-const files={'/':'text/html','/app.js':'text/javascript','/style.css':'text/css'}
+const files={'/voice.js':'text/javascript','/':'text/html','/app.js':'text/javascript','/style.css':'text/css'}
 let windowEnd=0, count=0
 export async function handle(req,res){
  const send=data=>res.end(JSON.stringify(data))
@@ -55,7 +56,13 @@ export async function handle(req,res){
    return send({})
   }
   const user=sql('SELECT users.* FROM users JOIN sessions ON uid=id WHERE token=? AND expires>?').get(token,Date.now())
-  if(!user&&action==='state')return send({catalog})
+  const voiceAI=Boolean(process.env.OLLAMA_MODEL)
+  if(action==='voice'){
+   const reply=await interviewTurn(b,process.env.OLLAMA_MODEL)
+   check(reply,'Invalid session. Start a new interview.')
+   return send(reply)
+  }
+  if(!user&&action==='state')return send({catalog,voiceAI})
   check(user,'Sign in again',401)
   const {id,email}=user, profile=JSON.parse(user.profile)
   if(action==='logout'||action==='delete'){
@@ -70,7 +77,7 @@ export async function handle(req,res){
    sql('UPDATE users SET profile=? WHERE id=?').run(JSON.stringify(b.profile),id)
   }else if(action==='state'){
    const history=sql('SELECT created,result FROM attempts WHERE uid=? ORDER BY id DESC LIMIT 100').all(id).map(r=>({time:r.created,...JSON.parse(r.result)}))
-   return send({email,profile,history,catalog,model:process.env.OLLAMA_MODEL})
+   return send({voiceAI,email,profile,history,catalog,model:process.env.OLLAMA_MODEL})
   }else if(action==='coach'){
    check(process.env.OLLAMA_MODEL&&typeof b.question==='string'&&b.question.length<=2000)
    const response=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',body:JSON.stringify({model:process.env.OLLAMA_MODEL,stream:false,prompt:'Give practical interview coaching for '+profile.role+'. '+b.question}),signal:AbortSignal.timeout(45000)}).catch(()=>null)

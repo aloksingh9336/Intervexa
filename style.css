@@ -89,3 +89,28 @@ output:not(:empty){border-left:5px solid var(--accent)}
 }
 @media(max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}.overview{grid-template-columns:1fr}.intro{grid-template-columns:1fr}.art{max-width:520px;margin:10px auto;width:96%}.intro h1{font-size:clamp(37px,9vw,65px)}}
 @media(max-width:560px){.tiles{grid-template-columns:1fr}.focus{flex-direction:column-reverse;align-items:start}.ring{width:130px}.floating{padding:9px;gap:8px}.pill{font-size:10px}.intro{padding:0 0 40px}.intro p{font-size:16px}main{margin-top:20px}header{gap:2px}nav{flex-wrap:nowrap;overflow-x:auto}.tile span:last-of-type{min-height:0}.narrow,form,article{padding:18px}}
+.studio{display:grid;grid-template-columns:36% 1fr;min-height:540px;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 20px 65px #30148312}
+.stage{background:radial-gradient(circle at 50% 35%,#6552db,#282161 56%,#141335);text-align:center;color:white;padding:42px 18px}
+.stage small,.stage p{color:#c9c7ff}
+.stage button{background:#ffffff17;color:white;border:1px solid #ffffff50;margin:3px}
+.stage h2{margin:14px 0 4px}
+.mira{width:146px;height:146px;margin:50px auto 32px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 33% 24%,white,#9beaf8 15%,#8874ff 54%,#4c27c4 80%,#8ab4ff);box-shadow:0 0 0 14px #9688ff28,0 0 0 30px #9184ff20,0 10px 34px #13045988}
+.mira span{background:#201d58;color:#70fff4;border-radius:40px;padding-left:12px;font:700 42px/55px Arial;letter-spacing:12px;width:98px}
+.sound{height:65px;display:flex;justify-content:center;align-items:center;gap:5px}
+.sound i{height:6px;width:4px}
+.conversation{padding:clamp(18px,4vw,50px);min-width:0}
+.conversation>.actions{justify-content:space-between}
+.conversation h3{font-size:clamp(24px,2.4vw,34px);line-height:1.25}
+.conversation select{width:auto;margin:0;padding:12px 6px}
+.conversation p{font-size:14px}
+.conversation #advice:not(:empty){padding:15px;border-left:3px solid var(--accent);background:#8270ef13;font-size:16px}
+.invite{background:linear-gradient(115deg,#231c5c,#5843cb);color:white;font-size:20px}
+.invite p{color:#eeecff;font-size:16px}
+.invite button{background:white;color:#40249e}
+@media(prefers-reduced-motion:no-preference){
+.talking .sound i{animation:pulse .65s ease-in-out infinite alternate}
+.talking .sound i:nth-child(even){animation-delay:-.4s}
+.talking .sound i:nth-child(3n){animation-delay:-.2s}
+@keyframes pulse{to{height:36px}}
+}
+@media(max-width:800px){.studio{grid-template-columns:1fr}.stage{padding:18px}.mira{margin:24px auto 12px;width:86px;height:86px}.mira span{width:64px;font-size:24px;line-height:38px}.stage h2{font-size:22px}.sound{height:38px}}

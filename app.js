@@ -15,6 +15,7 @@ async function refresh(next){
  render(next||(state.email?'Dashboard':'Home'))
 }
 function render(next){
+ leaveStudio()
  clearInterval(timer)
  window.speechSynthesis?.cancel()
  $('aside').textContent=''
@@ -32,6 +33,8 @@ function render(next){
  html=landing()
  }else if(['Login','Register'].includes(page)){
  html='<article class="narrow"><h2>'+page+'</h2>'+form(field('email','Email','email',true)+field('password','Password · at least 10 characters','password',true),page)+'</article>'
+ }else if(page==='Studio'){
+ html=studio()
  }else if(page==='Profile'){
  html='<h2>Build your practice plan</h2>'+form('<div class="grid">'+Object.entries({name:'Full name',college:'College',degree:'Degree and branch',year:'Graduation year',skills:'Skills, comma separated',companies:'Target companies',experience:'Experience level',goals:'Preparation goals',minutes:'Daily minutes'}).map(([k,v])=>field(k,v,['minutes','year'].includes(k)?'number':'text',k==='name')).join('')+'<label>Target role<select name="role">'+Object.keys(c.roles).map(x=>`<option ${x===p.role?'selected':''}>${x}</option>`).join('')+'</select></label></div>','Save profile')+'<details><summary>Delete my account and history</summary>'+form(field('password','Confirm password','password',true),'Permanently delete','delete')+'</details>'
  }else if(page==='Dashboard'){
@@ -40,23 +43,25 @@ function render(next){
  html='<h2>'+escapeHTML(p.role)+' roadmap</h2>'+ (gaps.length?gaps.map((x,i)=>`<article>Day ${i+1} · <b>${x}</b><p>Spend ${escapeHTML(p.minutes||30)} minutes building a small example in ${x}. Explain one trade-off and add a test.</p></article>`).join(''):'Your listed skills cover the role checklist. Test them in an interview.')+button('Update skills','Profile')+(state.model?form('<label>Ask your local coach<textarea name="question" required></textarea></label>','Ask Ollama','coach'):'<p>Demo mode · Set OLLAMA_MODEL to enable local AI coaching.</p>')
  }else{
  const list=c[page]
- html=practiceTools(list)+'<small>DEMO MODE · RULE-BASED PRACTICE</small><h2>'+page+'</h2>'+(list?'<h3>'+list[index]+'</h3><button id="next">Next question →</button>':'')+
+ html=(page==='Interview'?'<article class="invite"><b>Meet Mira · Voice interview</b><p>Choose a question below, then practise two follow-ups with spoken feedback.</p><button class="primary" data-page="Studio">Start voice interview →</button></article>':'')+practiceTools(list)+'<small>DEMO MODE · RULE-BASED PRACTICE</small><h2>'+page+'</h2>'+(list?'<h3>'+list[index]+'</h3><button id="next">Next question →</button>':'')+
  (page==='Interview'&&window.speechSynthesis?'<button id="speak">Listen</button>':'')+
  form((page==='Resume'?'<label>Job description (optional)<textarea name="job"></textarea></label>':'')+'<label>'+({Resume:'Paste resume text · minimum 50 characters',Coding:'Write pseudocode · keyword feedback only, no execution',Aptitude:'Numeric answer'}[page]||'Your answer')+'<textarea required name="answer" rows="7"></textarea></label><p id="count">0 words</p>',email?'Review attempt':'Review as guest')+'<p>Scores estimate keyword coverage or numeric accuracy. They do not predict hiring outcomes.</p>'
  }
  $('main').innerHTML=html+'<output aria-live="polite"></output>'
+ if(session){$("#prompt").textContent=session.question;window.scrollTo(0,0)}
 }
 document.onclick=async e=>{
  const b=e.target.closest('button')
  if(!b)return
  try{
+ if(session&&b.id!=='theme'&&!b.dataset.page)return await studioAction(b.id)
  if(b.id==='theme'){localStorage.setItem('theme',document.body.classList.toggle('dark')?'dark':'light');return}
  if(b.id==='reset'){clearInterval(timer);$('#clock').disabled=false;$('#clock').textContent='Start 02:00'}
  if(b.id==='clock'){deadline=Date.now()+120000;b.disabled=true;tick();timer=setInterval(tick,250)}
  if(b.id==='speak')speechSynthesis.speak(new SpeechSynthesisUtterance(state.catalog.Interview[index]))
  if(b.id==='next'){index=(index+1)%state.catalog[page==='Home'?'Interview':page].length;render(page)}
  if(b.dataset.page){
- index=0
+ if(b.dataset.page!=='Studio')index=0
  if(b.dataset.page==='Logout'){await api('logout');await refresh()}
  else render(b.dataset.page)
  }
@@ -121,8 +126,8 @@ function landing(){
  return `<section class="intro"><div><small class="pill">✦ &nbsp; STUDENT CAREER STUDIO</small>
  <h1>Prepare smarter.<br>Interview better.<br><em>Get hired.</em></h1>
  <p>From your first resume to your final round. Build a plan for your target role and practise at your own pace.</p>
- <div class="actions"><button class="primary" data-page="Register">Get started free &nbsp; →</button>${button('▷  Try mock interview','Interview')}</div></div>
- <div class="art">${summit()}<div class="floating">${icon('Interview')}<div><b>Mock interview</b><br>2 min · Practice round</div><button data-page="Interview" aria-label="Start practice">▶</button></div></div></section>
+ <div class="actions"><button class="primary" data-page="Register">Get started free &nbsp; →</button>${button('▷  Voice interview','Studio')}</div></div>
+ <div class="art">${summit()}<div class="floating">${icon('Interview')}<div><b>Meet Mira</b><br>Voice interviewer</div><button data-page="Studio" aria-label="Start practice">▶</button></div></div></section>
  <small>YOUR TOOLKIT</small><h2>One place to practise</h2>${modules()}
  <details><summary>Can I practise without an account?</summary>Try a guest interview anytime. Register to save scores and get a role-specific roadmap.</details>
  <details><summary>How is my data used?</summary>Scores use local checks. Your profile and reports stay on this server. Raw answers and resume text are discarded.</details>

@@ -30,3 +30,11 @@ Local demonstration only. The server binds to loopback, uses scrypt password has
 ## Project scope
 
 See DEVELOPMENT_STATUS.md for the implementation plan and remaining work.
+
+## Mira voice interviews
+
+Choose Voice interview on the landing page or select a starting question under Interview and start Mira. Press Start interview for spoken prompts. Use Speak, stop the microphone, edit the transcript and send each answer. A three-turn recap disappears when you leave. Voice sessions do not affect dashboard scores.
+
+The browser may process speech remotely. Use typing for private content. Intervexa does not record audio or persist voice transcripts. The local server receives the transcript on each submission. Microphone access requires localhost or HTTPS and a compatible browser.
+
+By default Mira uses rule-based practice prompts. For generative follow-ups start Ollama with a downloaded model, set $env:OLLAMA_MODEL to its installed name and restart Node. Guests can also use this endpoint. Keep the server local. A failed model response switches that turn to labeled practice mode.
